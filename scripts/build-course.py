@@ -29,6 +29,7 @@ import datetime as dt
 import fnmatch
 import hashlib
 import html
+import urllib.parse
 import json
 import re
 import sys
@@ -698,6 +699,10 @@ LINK_HTML = re.compile(r'href="([^"]+)"')
 
 
 def broken_links(root, files):
+    """Links in generated pages that point at nothing. A target may sit outside the course root
+    (a course kept in a subfolder links ../weeks/... in the surrounding repo); it is checked on disk."""
+    root = Path(root).resolve()
+    known = {(root / f).resolve() for f in files}
     bad = []
     for path, body in files.items():
         targets = LINK_MD.findall(body) if path.endswith(".md") else LINK_HTML.findall(body)
@@ -708,16 +713,8 @@ def broken_links(root, files):
             target = t.split("#")[0].split("?")[0]
             if not target:
                 continue
-            resolved = (Path(path).parent / target).as_posix()
-            norm = str(Path(resolved)).replace("\\", "/")
-            parts = []
-            for seg in norm.split("/"):
-                if seg == "..":
-                    parts = parts[:-1]
-                elif seg not in ("", "."):
-                    parts.append(seg)
-            norm = "/".join(parts)
-            if norm not in files and not (Path(root) / norm).exists():
+            p = (root / Path(path).parent / urllib.parse.unquote(target)).resolve()
+            if p not in known and not p.exists():
                 bad.append(f"{path} -> {t}")
     return bad
 
