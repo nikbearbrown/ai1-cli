@@ -62,3 +62,8 @@ Do not proceed to Phase 1 until:
 - [ ] A human has read all four files and agrees this is the right book.
 
 Record the sign-off in `STATUS.md` (GATE 0), then move to `conductor/10-research/`.
+
+**Teaching a course from this book?** A COURSE TEXTBOOK also needs a lecture, a
+lab and an assignment for each week. Once GATE 0 is signed, run `/course`
+(`conductor/course/course-blueprint.md`) to plan them; the course gates C0 to C5
+run alongside the rest of the spine.

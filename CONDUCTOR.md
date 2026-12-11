@@ -244,6 +244,27 @@ originals untouched. The **Wonder** voice is built — see `voices/wonder/VOICE.
 
 ---
 
+## Teaching a course from the book
+
+A COURSE TEXTBOOK (chapter = week) can also become a course in which every week
+has four parts: **Theory** (the reading), **Lecture** (a deck), **Lab** (a worked
+in-class run on one running case, with one framework, on a named AI host) and
+**Assignment** (the same method on the student's own project). One
+`course.json` holds the course; `scripts/build-course.py` generates the week
+pages, run sheets, lab decks, assignments, syllabus and term schedule from it;
+`scripts/check-course.py` reports what each gate still needs.
+
+Six **course gates** sit beside the spine: **C0** Course blueprint (`/course`),
+**C1** Theory map, **C2** Lectures, **C3** Labs (the instructor's dry run of each
+lab is **human only**), **C4** Assignments, **C5** Term pack. They are recorded in
+the course's `STATUS.md` below the spine gates. C0 needs the book's outline
+(GATE 0); C1 needs each week's chapters to exist. Everything else can run while
+the book is still being rewritten. Recipes, schemas and templates are in
+`conductor/course/` (start at `conductor/course/README.md`); the skill is
+`.claude/skills/ai-one-course/`.
+
+---
+
 ## Advisory tool: Editorial Review
 
 Any time a draft exists — and especially before GATE 3 and before calling the

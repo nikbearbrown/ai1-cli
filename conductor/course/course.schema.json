@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai1-course/1",
+  "title": "AI+1 course: one course.json per course repository",
+  "description": "The single source of truth for a course. scripts/build-course.py generates every week page, lab run sheet, lab deck, lecture slot, assignment, the grading guide, the syllabus and the term pack from this file. scripts/check-course.py validates it against this schema, then checks completeness gate by gate (C0-C5). Any string may hold the marker [NEEDS HUMAN INPUT] while a draft is open; check-course.py counts them. Keys starting with x_ are allowed anywhere for course-specific extras and are ignored by the build.",
+  "type": "object",
+  "required": ["schema", "code", "title", "weeks"],
+  "additionalProperties": false,
+  "patternProperties": {"^x_": {}},
+  "properties": {
+    "schema": {"const": "ai1-course/1"},
+    "code": {"type": "string", "minLength": 1, "description": "Catalog code, e.g. INFO 7375."},
+    "title": {"type": "string", "minLength": 1},
+    "slug": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "banner": {"type": "string", "description": "One line shown under the title on generated pages, e.g. 'Faculty review draft'."},
+    "description": {"type": "string"},
+    "audience": {"type": "string"},
+    "outcomes": {"type": "array", "items": {"type": "string"}},
+    "book": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "description": "The book (or books) the Theory readings come from.",
+      "properties": {
+        "title": {"type": "string"},
+        "repo": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "instructors": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["name"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+        "properties": {
+          "name": {"type": "string"},
+          "role": {"type": "string"},
+          "segments": {"type": "array", "items": {"type": "string"}, "description": "Meeting segment keys this person leads, e.g. ['lecture'] or ['lab']."}
+        }
+      }
+    },
+    "meeting": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "properties": {
+        "minutes": {"type": "integer", "minimum": 1},
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["key", "name", "minutes"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+            "properties": {
+              "key": {"type": "string", "description": "Use lecture and lab for those two segments; anything else (guest, review, break, submit) is free."},
+              "name": {"type": "string"},
+              "minutes": {"type": "integer", "minimum": 0},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "running_case": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "description": "The one shared project every lab works on.",
+      "properties": {
+        "name": {"type": "string"},
+        "summary": {"type": "string"},
+        "repo": {"type": "string"},
+        "fixture": {"type": "string", "description": "Path in this repo to the teaching copy of the case, e.g. fixtures/jung-ai/."}
+      }
+    },
+    "framework": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "description": "The toolkit the labs operate (Madison, Mycroft, the Reallocation Engine). Use name 'none' if labs use plain prompts.",
+      "properties": {
+        "name": {"type": "string"},
+        "summary": {"type": "string"},
+        "repo": {"type": "string"}
+      }
+    },
+    "host": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "description": "Where the AI runs in labs, how students get it at no cost, and the by-hand route when it is unavailable.",
+      "properties": {
+        "name": {"type": "string"},
+        "access": {"type": "string"},
+        "fallback": {"type": "string"}
+      }
+    },
+    "lab_defaults": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "properties": {
+        "minutes": {"type": "integer", "minimum": 1},
+        "driver": {"enum": ["instructor", "students"], "description": "instructor: the instructor drives on screen and students follow if their host works. students: every student runs it live."},
+        "completion": {"type": "string", "description": "What students hand in at the end of the lab, if anything. Empty string means nothing is handed in."}
+      }
+    },
+    "routes": {
+      "type": "array",
+      "description": "Optional implementation routes students choose between (e.g. Creative / Creative Engineer / Engineering).",
+      "items": {
+        "type": "object", "required": ["key", "name"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+        "properties": {"key": {"type": "string", "pattern": "^[a-z0-9_-]+$"}, "name": {"type": "string"}, "summary": {"type": "string"}}
+      }
+    },
+    "grading": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "properties": {
+        "total": {"type": "integer", "minimum": 1},
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["key", "name", "points", "source"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+            "properties": {
+              "key": {"type": "string"},
+              "name": {"type": "string"},
+              "points": {"type": "integer", "minimum": 0},
+              "source": {"enum": ["parts", "quality", "fixed"], "description": "parts: summed from each assignment's parts. quality: the relative-quality anchors. fixed: a course-wide criterion described once here (e.g. Frictional effort log, GitHub posting)."},
+              "description": {"type": "string"}
+            }
+          }
+        },
+        "bands": {
+          "type": "array",
+          "description": "Course-wide relative-quality bands, highest first: [points, description] for one score, or [low, high, description] for a range (a quartile rubric: [16, 20, ...]). Each assignment gives one anchor per band that can earn points (a band whose top is 0 needs none).",
+          "items": {"type": "array", "minItems": 2, "maxItems": 3}
+        },
+        "policy": {"type": "string"},
+        "due_after_days": {"type": "integer", "minimum": 0}
+      }
+    },
+    "lms": {"type": "string", "description": "Where official due dates and submissions live, e.g. Canvas. Default: the course site."},
+    "assignment_defaults": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "properties": {
+        "own_project": {"type": "string", "description": "One sentence: what students apply the lab's method to."},
+        "stuck": {"type": "string"},
+        "submission": {"type": "string"},
+        "checklist": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "project": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "properties": {
+        "title": {"type": "string"},
+        "summary": {"type": "string"},
+        "page": {"type": "string", "description": "Path to the human-written project page; default project.md."},
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["week", "name"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+            "properties": {"week": {"type": "integer"}, "name": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "deck": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "properties": {
+        "footer": {"type": "string", "description": "Footer on every generated slide. Check institutional-mark rules before using a university name on public drafts."}
+      }
+    },
+    "outputs": {
+      "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "properties": {
+        "readme": {"type": "boolean", "description": "true: generate README.md as the course map. Default false (README.md stays human-written and the map goes to weeks/README.md)."},
+        "grading": {"type": "string", "description": "Where the grading guide goes. Default assignments/README.md; give another path when the course keeps its own."},
+        "syllabus": {"type": ["boolean", "string"], "description": "Default true: generate syllabus.md. A path generates it there instead (use one when the course keeps its own SYLLABUS.md: macOS treats the two names as one file). false: no syllabus page."}
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["name"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+        "properties": {"name": {"type": "string"}, "url": {"type": "string"}, "summary": {"type": "string"}}
+      }
+    },
+    "weeks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/week"}}
+  },
+  "$defs": {
+    "pair": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}], "minItems": 2, "maxItems": 2},
+    "week": {
+      "type": "object",
+      "required": ["n", "slug", "title"],
+      "additionalProperties": false,
+      "patternProperties": {"^x_": {}},
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "slug": {"type": "string", "pattern": "^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$", "description": "NN-kebab-title. The one name for this week in every file: weeks/NN-x.md, lectures/week-NN-x.html, labs/NN-x.md, lab-decks/week-NN-x.html, assignments/NN-x.md."},
+        "title": {"type": "string"},
+        "kind": {"enum": ["regular", "practice"], "description": "practice: the assignment is ungraded (e.g. a week-0 setup run)."},
+        "tldr": {"type": "string"},
+        "theory": {
+          "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+          "properties": {
+            "summary": {"type": "string"},
+            "outcomes": {"type": "array", "items": {"type": "string"}},
+            "readings": {
+              "type": "array",
+              "items": {
+                "type": "object", "required": ["title"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+                "properties": {
+                  "title": {"type": "string"},
+                  "file": {"type": "string", "description": "Path relative to the course root."},
+                  "url": {"type": "string"},
+                  "sections": {"type": "string"},
+                  "strand": {"type": "string", "description": "Optional label when a week has two reading strands, e.g. 'Design theory' and 'AI theory'."},
+                  "words": {"type": "integer"}
+                }
+              }
+            }
+          }
+        },
+        "lecture": {
+          "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+          "properties": {
+            "title": {"type": "string"},
+            "point": {"type": "string", "description": "The one claim the lecture makes; the lab's 'connection to the lecture'."},
+            "owner": {"type": "string"},
+            "status": {"enum": ["pending", "draft", "signed", "external"], "description": "pending: no deck yet (the build writes a slot page). draft/signed: an authored deck exists, at lectures/week-NN-x.html or at lecture.source. external: someone else owns and delivers it; record permission."},
+            "permission": {"type": "string", "description": "For someone else's material: 'own work', 'granted <date>', or 'pending'."},
+            "source": {"type": "string", "description": "An existing deck in this repo, e.g. decks/Chapter 4 · Robustness.html. While status is pending it is offered for review; once status is draft or signed it IS this week's lecture and the pages link to it where it is (no move, so outside links keep working)."},
+            "bridge": {
+              "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+              "description": "Optional application deck shown after someone else's lecture, connecting it to the course.",
+              "properties": {
+                "question": {"type": "string"},
+                "lenses": {"type": "array", "items": {"$ref": "#/$defs/pair"}},
+                "apply": {"type": "array", "items": {"$ref": "#/$defs/pair"}}
+              }
+            }
+          }
+        },
+        "lab": {
+          "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+          "properties": {
+            "title": {"type": "string"},
+            "summary": {"type": "string", "description": "Executive summary: what we do and why anyone should care."},
+            "minutes": {"type": "integer", "minimum": 1},
+            "driver": {"enum": ["instructor", "students"]},
+            "host": {"type": "string"},
+            "fallback": {"type": "string"},
+            "predict": {"type": "string", "description": "The question students answer in writing before anything runs."},
+            "exists": {"type": "string", "description": "What already exists in the running case that this lab starts from."},
+            "starting_data": {"type": "string", "description": "The exact input, shown on the page. Never a pointer to a private file."},
+            "tools": {"type": "string", "description": "Optional: the exact framework command, any browser demo, and what else is on the desk."},
+            "steps": {"type": "array", "items": {"type": "string"}},
+            "prompt": {"type": "string", "description": "A copyable framework command or prompt that includes the starting data."},
+            "record": {"type": "string", "description": "What to write down while it runs."},
+            "pass": {"type": "string"},
+            "fail": {"type": "string"},
+            "worked_outcome": {"type": "string"},
+            "replay": {"type": "string", "description": "Optional offline replay command for when no host works."},
+            "sources": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+            "limits": {"type": "string", "description": "What this lab does not establish."},
+            "deck": {
+              "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+              "description": "Short slide text. Each pair is [card title, one line].",
+              "properties": {
+                "headline": {"type": "string"},
+                "cases": {"type": "array", "items": {"$ref": "#/$defs/pair"}},
+                "steps": {"type": "array", "items": {"$ref": "#/$defs/pair"}},
+                "outcomes": {"type": "array", "items": {"$ref": "#/$defs/pair"}}
+              }
+            },
+            "dry_run": {
+              "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+              "description": "HUMAN ONLY. The instructor's record of running this lab once, end to end, on the named host. No agent may write it.",
+              "properties": {
+                "by": {"type": "string"},
+                "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+                "host": {"type": "string"},
+                "result": {"type": "string"}
+              }
+            }
+          }
+        },
+        "assignment": {
+          "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+          "properties": {
+            "title": {"type": "string"},
+            "graded": {"type": "boolean", "description": "Default true. false: this week's assignment is ungraded practice; the week still has its lecture and lab. Use it when a graded assignment covers several weeks."},
+            "covers": {"type": "array", "items": {"type": "integer"}, "description": "For a graded assignment that spans weeks: the week numbers it covers, this week included (e.g. [1, 2, 3] on week 3)."},
+            "purpose": {"type": "string"},
+            "due": {"type": "string", "description": "Plain-language due rule, e.g. 'One week after the lab'. Actual dates come only from the term file and Canvas."},
+            "bring": {"type": "array", "items": {"type": "string"}},
+            "scope": {"type": "string"},
+            "routes": {"type": "object", "additionalProperties": {"type": "string"}, "description": "route key -> what that route builds this week."},
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object", "required": ["title"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+                "properties": {
+                  "title": {"type": "string"},
+                  "standard": {"type": "string", "description": "Full-credit standard, one line, for the grading table."},
+                  "checks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object", "required": ["text", "points"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+                      "properties": {"text": {"type": "string"}, "points": {"type": "integer", "minimum": 0}}
+                    }
+                  },
+                  "example": {"type": "string"},
+                  "deliverable": {"type": "string"}
+                }
+              }
+            },
+            "quality": {
+              "type": "object", "additionalProperties": false, "patternProperties": {"^x_": {}},
+              "properties": {
+                "standout": {"type": "string"},
+                "anchors": {"type": "array", "items": {"type": "string"}, "description": "One description per course grading band except the last (0), highest first."}
+              }
+            },
+            "pitfalls": {"type": "array", "items": {"type": "string"}},
+            "starter": {"type": "string"},
+            "next": {"type": "string"}
+          }
+        }
+      }
+    },
+    "link": {
+      "type": "object", "required": ["title"], "additionalProperties": false, "patternProperties": {"^x_": {}},
+      "properties": {"title": {"type": "string"}, "url": {"type": "string"}, "file": {"type": "string"}}
+    }
+  }
+}

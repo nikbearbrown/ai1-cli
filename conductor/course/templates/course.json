@@ -1,0 +1,124 @@
+{
+ "schema": "ai1-course/1",
+ "code": "[NEEDS HUMAN INPUT] e.g. INFO 7375",
+ "title": "[NEEDS HUMAN INPUT]",
+ "slug": "[NEEDS HUMAN INPUT] short-folder-name",
+ "description": "[NEEDS HUMAN INPUT] the catalog description, two or three sentences",
+ "audience": "[NEEDS HUMAN INPUT] who takes it, what they already know",
+ "outcomes": ["[NEEDS HUMAN INPUT] what a student can do at the end, one line each, 4 to 7 lines"],
+ "lms": "[NEEDS HUMAN INPUT] where official dates and submissions live, e.g. Canvas",
+ "book": {"title": "[NEEDS HUMAN INPUT] the book whose chapters are the Theory", "repo": ""},
+ "instructors": [
+  {"name": "[NEEDS HUMAN INPUT]", "role": "Lecture", "segments": ["lecture"]},
+  {"name": "[NEEDS HUMAN INPUT]", "role": "Lab", "segments": ["lab"]}
+ ],
+ "meeting": {
+  "minutes": 150,
+  "segments": [
+   {"key": "lecture", "name": "Lecture", "minutes": 75},
+   {"key": "lab", "name": "Lab", "minutes": 75}
+  ],
+  "note": "[NEEDS HUMAN INPUT] confirm the meeting length and how it splits"
+ },
+ "running_case": {
+  "name": "[NEEDS HUMAN INPUT] the one project every lab works on",
+  "summary": "[NEEDS HUMAN INPUT] one line: what it is",
+  "repo": "",
+  "fixture": "fixtures/[case]/"
+ },
+ "framework": {"name": "[NEEDS HUMAN INPUT] the toolkit labs use, or none", "summary": "", "repo": ""},
+ "host": {
+  "name": "[NEEDS HUMAN INPUT] where the AI runs in labs, e.g. Claude Code on the student's own plan",
+  "access": "[NEEDS HUMAN INPUT] what students need: account, plan, install",
+  "fallback": "[NEEDS HUMAN INPUT] the by-hand route when the host is down"
+ },
+ "lab_defaults": {"minutes": 45, "driver": "instructor", "completion": "[NEEDS HUMAN INPUT] what a student shows before leaving"},
+ "routes": [],
+ "grading": {
+  "total": 100,
+  "components": [
+   {"key": "requirements", "name": "Requirements", "points": 80, "source": "parts",
+    "description": "The published parts of the assignment. Missing or uncheckable evidence earns nothing for that item."},
+   {"key": "quality", "name": "Relative quality", "points": 20, "source": "quality",
+    "description": "Compared with other work on the same assignment."}
+  ],
+  "bands": [
+   [20, "Standout relative to comparable work; the refinement materially improves the result."],
+   [15, "Strong and purposeful beyond the checklist."],
+   [10, "Solid; choices are coherent and the evidence is useful."],
+   [5, "Meets the basics, with little refinement."],
+   [0, "No reasonable basis to award quality points."]
+  ],
+  "policy": "[NEEDS HUMAN INPUT] course weighting, late work, regrades",
+  "due_after_days": 7
+ },
+ "assignment_defaults": {
+  "own_project": "your own project or an instructor-approved variant",
+  "stuck": "[NEEDS HUMAN INPUT] where a stuck student goes: office hours, forum",
+  "submission": "[NEEDS HUMAN INPUT] how work is handed in"
+ },
+ "project": {
+  "title": "[NEEDS HUMAN INPUT] the term project",
+  "summary": "[NEEDS HUMAN INPUT]",
+  "page": "project.md",
+  "milestones": [{"week": 8, "name": "[NEEDS HUMAN INPUT] midterm milestone"}]
+ },
+ "deck": {"footer": "[NEEDS HUMAN INPUT] e.g. University · College · Course"},
+ "related": [],
+ "weeks": [
+  {
+   "n": 1,
+   "slug": "01-week-one",
+   "title": "[NEEDS HUMAN INPUT]",
+   "tldr": "[NEEDS HUMAN INPUT] one sentence: what this week makes a student able to do",
+   "theory": {
+    "summary": "",
+    "outcomes": ["[NEEDS HUMAN INPUT] 3 to 5, each one checkable"],
+    "readings": [{"title": "[NEEDS HUMAN INPUT]", "file": "chapters/01-[chapter].md", "sections": ""}]
+   },
+   "lecture": {
+    "title": "",
+    "point": "[NEEDS HUMAN INPUT] the one claim the lecture defends",
+    "owner": "",
+    "status": "pending"
+   },
+   "lab": {
+    "title": "[NEEDS HUMAN INPUT]",
+    "summary": "[NEEDS HUMAN INPUT] one line",
+    "predict": "[NEEDS HUMAN INPUT] the question everyone answers before anything runs",
+    "exists": "[NEEDS HUMAN INPUT] what is already built in the running case, and the gap this lab closes",
+    "starting_data": "[NEEDS HUMAN INPUT] the exact input, shown on the page",
+    "steps": ["[NEEDS HUMAN INPUT]", "[NEEDS HUMAN INPUT]"],
+    "prompt": "[NEEDS HUMAN INPUT] the copyable instruction for the framework (omit when framework is none)",
+    "record": "[NEEDS HUMAN INPUT] what students write down while it runs",
+    "pass": "[NEEDS HUMAN INPUT] written before the run",
+    "fail": "[NEEDS HUMAN INPUT] written before the run",
+    "worked_outcome": "[NEEDS HUMAN INPUT] what a correct run produces on the running case",
+    "sources": [],
+    "limits": "[NEEDS HUMAN INPUT] what this lab does not establish",
+    "deck": {
+     "headline": "[NEEDS HUMAN INPUT]",
+     "cases": [["[label]", "[text]"]],
+     "steps": [["[label]", "[text]"]],
+     "outcomes": [["Pass", "[text]"], ["Fail", "[text]"]]
+    }
+   },
+   "assignment": {
+    "title": "[NEEDS HUMAN INPUT]",
+    "purpose": "[NEEDS HUMAN INPUT]",
+    "bring": ["[NEEDS HUMAN INPUT] what to have before starting"],
+    "scope": "[NEEDS HUMAN INPUT] how big; what may be mocked",
+    "parts": [
+     {"title": "[NEEDS HUMAN INPUT]", "standard": "[NEEDS HUMAN INPUT]",
+      "checks": [{"text": "[NEEDS HUMAN INPUT]", "points": 8}, {"text": "[NEEDS HUMAN INPUT]", "points": 8}, {"text": "[NEEDS HUMAN INPUT]", "points": 4}],
+      "example": "", "deliverable": "[NEEDS HUMAN INPUT]"}
+    ],
+    "quality": {"standout": "[NEEDS HUMAN INPUT] what standout looks like for this assignment",
+                "anchors": ["[NEEDS HUMAN INPUT] 20", "[NEEDS HUMAN INPUT] 15", "[NEEDS HUMAN INPUT] 10", "[NEEDS HUMAN INPUT] 5"]},
+    "pitfalls": ["[NEEDS HUMAN INPUT]"],
+    "starter": "[NEEDS HUMAN INPUT] a blank-page outline",
+    "next": "[NEEDS HUMAN INPUT] how this feeds next week"
+   }
+  }
+ ]
+}
