@@ -1,0 +1,11 @@
+{
+ "term": "[NEEDS HUMAN INPUT] e.g. spring-2027",
+ "meeting_day": "Tuesday",
+ "note": "[NEEDS HUMAN INPUT] where the official calendar lives; dates here are subject to change",
+ "no_class": [
+  {"date": "2027-03-09", "reason": "[NEEDS HUMAN INPUT] e.g. spring break"}
+ ],
+ "sessions": [
+  {"date": "2027-01-12", "week": 1, "guest": "", "note": ""}
+ ]
+}

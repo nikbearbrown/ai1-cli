@@ -51,8 +51,14 @@ scripts/gen-audio.py
 scripts/build-apkg.py
 scripts/sync-to-book.sh
 scripts/README.md
+scripts/course_lib.py
+scripts/build-course.py
+scripts/check-course.py
+scripts/course-inventory.py
 .claude/skills/ai-one-textbook/README.md
 .claude/skills/ai-one-textbook/SKILL.md
+.claude/skills/ai-one-course/README.md
+.claude/skills/ai-one-course/SKILL.md
 conductor/
 voices/README.md
 voices/wonder/VOICE.md
@@ -73,7 +79,10 @@ facts/FACTCHECKER-INTEGRATION.md
 <!-- /sync:canonical -->
 
 `conductor/` is copied whole — it holds only recipes (phase prompts, the editions
-menu, design, VERIFICATION.md); no generated data lives there. `voices/` copies
+menu, design, VERIFICATION.md, and `conductor/course/`: the course recipes, schemas,
+deck assets and blank course templates); no generated data lives there. The course
+templates are copied into a course by the `/course` recipe at C0, not by the sync,
+so a book that is not a course never gets a `course.json`. `voices/` copies
 only the README and the `VOICE.md` specs — never the rewritten chapter outputs.
 
 ---
@@ -128,11 +137,27 @@ node_modules/
 voices/*/[0-9]*.md
 facts/facts.json
 facts/facts.json.verified.json
+course.json
+course-spec.md
+project.md
+syllabus-policies.md
+instructor-notes.md
+evidence-templates.md
+terms/
+weeks/
+lectures/
+lecture-appendices/
+labs/
+lab-decks/
+assignments/
+fixtures/
 <!-- /sync:protected -->
 
 The book's content (`chapters/`), figures, built artifacts, generated edition and
-voice outputs, the fact dictionary's data, secrets (`.env`), and every
-`.verified.json` sign-off sidecar are off-limits. `facts.json` and its sidecar
+voice outputs, the fact dictionary's data, secrets (`.env`), every
+`.verified.json` sign-off sidecar, and a course's own files (`course.json`, its
+planning pages, terms, weeks, lectures, labs, assignments and fixtures) are
+off-limits. `facts.json` and its sidecar
 appear in both SEED and PROTECTED: seeded empty for a new book, never overwritten
 after.
 

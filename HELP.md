@@ -49,6 +49,11 @@ You don't need commands — talk to the agent. Examples:
   editor's review of the whole manuscript (`editorial-report.md`) — strengths,
   priorities, restructure plan. Advisory; nothing gets rewritten.
 
+**Teach a course from the book**
+- *"Blueprint the course"* or *"/course"* → plan every week's lecture, lab and assignment
+- *"What does week 4 still need?"* → the agent checks the week and tells you
+- *"Build week 4's lab"* → a run sheet and a slide deck for the in-class lab
+
 **Drive the build pipeline**
 - *"What phase are we in?"* → the agent reads `STATUS.md`
 - *"Start the next phase"* / *"How do I start?"* → the agent follows `CONDUCTOR.md`

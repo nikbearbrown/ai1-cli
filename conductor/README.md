@@ -34,6 +34,13 @@ only — it never rewrites the book. Natural moments: before GATE 3 (it feeds
 the Human Rewrite) and before calling the book done. Distinct from Fact
 Check (claim accuracy) and voices (register rewrite).
 
+## Teaching a course
+
+`course/` — turn the book into a course: every week gets Theory, a Lecture deck,
+a Lab and an Assignment, built from one `course.json`. Six course gates (C0 to
+C5) sit beside the spine. Start at `course/README.md`; the first recipe is
+`course/course-blueprint.md` (`/course`).
+
 ## After the spine
 
 `editions/` — optional add-ons the author chooses (quizzes, flashcards,

@@ -1,0 +1,94 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "ai1-course-term/1",
+ "title": "AI+1 course term: terms/<term>/term.json",
+ "description": "The only place dates live. Sessions may run weeks out of order (a reordered term); every date must fall on a meeting day. build-course.py turns this into terms/<term>/README.md and one lab handout per session.",
+ "type": "object",
+ "required": [
+  "term",
+  "meeting_day",
+  "sessions"
+ ],
+ "additionalProperties": false,
+ "patternProperties": {
+  "^x_": {}
+ },
+ "properties": {
+  "term": {
+   "type": "string",
+   "description": "Display name, e.g. Spring 2027."
+  },
+  "meeting_day": {
+   "type": [
+    "string",
+    "array"
+   ],
+   "description": "A weekday (\"Tuesday\"), or a list for a class that meets more than once a week ([\"Tuesday\", \"Friday\"])."
+  },
+  "note": {
+   "type": "string"
+  },
+  "sessions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "date",
+     "week"
+    ],
+    "additionalProperties": false,
+    "patternProperties": {
+     "^x_": {}
+    },
+    "properties": {
+     "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+     },
+     "week": {
+      "type": "integer",
+      "description": "The course.json week number taught that day."
+     },
+     "segment": {
+      "type": "string",
+      "description": "When a week has more than one session: which part this one is, a meeting segment key such as lecture or lab."
+     },
+     "guest": {
+      "type": "string",
+      "description": "Proposed or confirmed guest. Say 'proposed' until confirmed."
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "no_class": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "date"
+    ],
+    "additionalProperties": false,
+    "patternProperties": {
+     "^x_": {}
+    },
+    "properties": {
+     "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "last_class_day": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+   "description": "The last day of classes from the official calendar. The check warns when a graded assignment's computed due date falls after it (for example in finals week)."
+  }
+ }
+}

@@ -285,7 +285,8 @@ RULES:
 - A topic that cannot survive "why does the student need this now?"
   does not belong at that position in the TOC
 - Distinguish three book types at intake and never conflate them:
-  COURSE TEXTBOOK (adopted for a semester, chapter = week)
+  COURSE TEXTBOOK (adopted for a semester, chapter = week; each week
+    also needs a lecture, a lab and an assignment: plan them with /course)
   PRACTITIONER HANDBOOK (used as reference, chapter = task)
   FIELD-DEFINING MONOGRAPH (read cover to cover, chapter = argument)
   A book that tries to be all three is none of them.
@@ -387,6 +388,9 @@ BUILD & FINALIZATION
 /scaffold                — Synthesize four planning files from book directory
                            (vision.md, architecture.md, chapters-spec.md, risks.md)
                            — designed for Cowork; run with /silent
+/course                  — Blueprint the course taught from this book: every
+                           week gets Theory, Lecture, Lab and Assignment, in one
+                           course.json (conductor/course/course-blueprint.md, gate C0)
 /g2   or  /critique      — TOC audit against the 7 Adoption Failure Modes
 /g3   or  /onepager      — One-page book pitch summary
 /g4   or  /facultytest   — Faculty Adoption Test
